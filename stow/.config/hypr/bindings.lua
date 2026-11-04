@@ -17,7 +17,11 @@ local dictation = "voxtype record toggle"
 local todos =
 	"wezterm --config 'enable_tab_bar=false' --config 'window_decorations=\"NONE\"' start --always-new-process --cwd ~/Documents/Notes --class lounge-todos -- env PATH=\"$HOME/.local/share/fnm/aliases/default/bin:$PATH\" nvim ~/Documents/Notes/Todos/Shivam.md"
 
-hl.workspace_rule({ workspace = "special:notes", on_created_empty = todos })
+hl.on("workspace.created", function(workspace)
+	if workspace.addressable_name == "special:notes" and workspace.is_empty then
+		hl.exec_cmd(todos, { workspace = workspace.addressable_name })
+	end
+end)
 
 local command_bindings = {}
 local zen_command_bindings = {}

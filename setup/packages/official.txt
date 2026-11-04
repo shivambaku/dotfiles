@@ -91,6 +91,7 @@ upower
 usbutils
 uv
 vulkan-intel
+wireless-regdb
 wireplumber
 wl-clipboard
 wpa_supplicant
