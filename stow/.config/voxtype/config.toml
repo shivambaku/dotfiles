@@ -27,11 +27,6 @@ on_recording_start = false
 on_recording_stop = false
 on_transcription = false
 
-# The idle-aware frontend is supervised by voxtype-osd.service, avoiding the
-# GTK frontend's buffered-frame flash after a suppressed recording finishes.
-[osd]
-enabled = false
-
 [text]
 spoken_punctuation = true
 replacements = { "type script" = "TypeScript", "post gray sequel" = "PostgreSQL", "high per land" = "Hyprland" }
