@@ -1,3 +1,0 @@
-url = "https://api.typesafe.ai"
-model = "jev-latest"
-api_key_env = "TYPESAFE_API_KEY"

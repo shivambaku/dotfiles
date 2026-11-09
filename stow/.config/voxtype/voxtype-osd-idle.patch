@@ -1,0 +1,38 @@
+Voxtype v1.1.1 GTK OSD: suppress buffered frames after returning to idle.
+Local build: ~/.local/lib/voxtype/voxtype-osd-gtk4, run by voxtype-osd.service.
+The voxtype.service drop-in starts it; [osd].enabled=false disables only the
+bundled supervisor. Restore that supervisor when replacing this local fix.
+Build with --features osd-gtk4 --bin voxtype-osd-gtk4.
+Source: Voxtype v1.1.1. Apply with git apply, then cargo build --release
+--features osd-gtk4 --bin voxtype-osd-gtk4. This machine's build also used
+WHISPER_DONT_GENERATE_BINDINGS=1 and CMake >= 3.25. Remove the unused
+OpenVINO git override if Cargo cannot resolve that upstream build dependency.
+
+diff --git a/src/bin/voxtype_osd_gtk4.rs b/src/bin/voxtype_osd_gtk4.rs
+--- a/src/bin/voxtype_osd_gtk4.rs
++++ b/src/bin/voxtype_osd_gtk4.rs
+@@ -91,6 +91,15 @@ fn osd_suppressed() -> bool {
+         .exists()
+ }
+ 
++// Audio frames can remain buffered after the suppression marker is cleared.
++fn daemon_idle() -> bool {
++    let base = std::env::var("XDG_RUNTIME_DIR")
++        .unwrap_or_else(|_| format!("/run/user/{}", unsafe { libc::getuid() }));
++    std::fs::read_to_string(std::path::Path::new(&base).join("voxtype/state"))
++        .map(|s| matches!(s.trim(), "idle" | "stopped"))
++        .unwrap_or(false)
++}
++
+ /// Number of segments in the vertical peak meter.
+ const METER_SEGMENTS: usize = 10;
+ 
+@@ -489,7 +498,7 @@
+             .lock()
+             .map(|t| *t)
+             .unwrap_or_else(|_| Instant::now() - Duration::from_secs(3600));
+-        let idle = last_at.elapsed().as_secs_f32() > IDLE_TIMEOUT_SECS || osd_suppressed();
++        let idle = last_at.elapsed().as_secs_f32() > IDLE_TIMEOUT_SECS || osd_suppressed() || daemon_idle();
+ 
+         if idle {
+             if visible.get() {

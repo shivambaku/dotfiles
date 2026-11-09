@@ -27,10 +27,9 @@ local command_bindings = {}
 local zen_command_bindings = {}
 
 local function add_command_binding(keys, output_mods, key, bindings, options)
-	local target = "activewindow"
 	local binding = hl.bind(keys, function()
-		hl.dispatch(hl.dsp.send_key_state({ mods = output_mods, key = key, state = "down", window = target }))
-		hl.dispatch(hl.dsp.send_key_state({ mods = output_mods, key = key, state = "up", window = target }))
+		hl.dispatch(hl.dsp.send_key_state({ mods = output_mods, key = key, state = "down", window = "activewindow" }))
+		hl.dispatch(hl.dsp.send_key_state({ mods = output_mods, key = key, state = "up", window = "activewindow" }))
 	end, options)
 
 	table.insert(bindings, binding)

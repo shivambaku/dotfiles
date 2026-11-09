@@ -1,5 +1,6 @@
 [shell]
 font_family = "CommitMono Nerd Font Mono"
+avatar_path = "~/.local/share/avatars/biei/snowflake.svg"
 corner_radius_scale = 1.2
 button_borders = false
 card_borders = false
@@ -187,6 +188,7 @@ kind = "git"
 location = "https://github.com/noctalia-dev/official-plugins.git"
 
 [control_center]
+show_avatar_border = false
 hidden_tabs = []
 sidebar = "full"
 sidebar_section = "full"
