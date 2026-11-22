@@ -72,7 +72,6 @@ python
 ripgrep
 rtkit
 rustup
-satty
 signal-desktop
 sof-firmware
 steam

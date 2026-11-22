@@ -46,8 +46,15 @@ copy_to_clipboard = true
 freeze_screen = true
 confirm_region = false
 show_cursor = false
-pipe_to_command = true
-pipe_command = "satty -f - --app-id org.satty.satty --resize smart --output-filename ~/Pictures/screenshot-%Y-%m-%d_%H-%M-%S.png --copy-command wl-copy --actions-on-enter save-to-clipboard,exit --disable-notifications"
+annotate = true
+close_on_copy = true
+close_on_save = false
+copy_on_close = false
+pipe_to_command = false
+directory = "~/Pictures"
+filename_pattern = "screenshot-%Y-%m-%d_%H-%M-%S"
+append_mode_suffix = false
+format = "png"
 
 [keybinds]
 up = ["Up", "Ctrl+p"]
