@@ -1,34 +1,36 @@
 {
   "$schema": "https://opencode.ai/v2/cli.json",
-  "theme": {
-    "name": "dotfiles"
+  "animations": true,
+  "diffs": {
+    "tree": true,
+    "view": "split",
+    "wrap": "word"
   },
   "keybinds": {
-    "session.half.page.up": "ctrl+u",
-    "session.half.page.down": "ctrl+d"
+    "session.half.page.down": "ctrl+d",
+    "session.half.page.up": "ctrl+u"
   },
-  "plugins": ["../../Documents/Projects/Personal/opencode-ledger/src"],
-  "diffs": {
-    "wrap": "word",
-    "view": "split",
-    "tree": true
-  },
+  "plugins": [
+    "../../Documents/Projects/Personal/opencode-ledger/src"
+  ],
   "session": {
-    "sidebar": "hide",
-    "scrollbar": false,
-    "thinking": "hide",
-    "permissions": "autoaccept",
     "new_location": "inherit",
+    "permissions": "autoaccept",
+    "scrollbar": false,
+    "sidebar": "hide",
+    "thinking": "hide",
     "tps": false
   },
-  "animations": true,
   "tabs": {
     "enabled": true,
-    "scope": "global",
+    "indicators": "status",
     "layout": "vertical",
-    "indicators": "status"
+    "scope": "global"
   },
   "terminal": {
     "title": true
+  },
+  "theme": {
+    "name": "dotfiles"
   }
 }

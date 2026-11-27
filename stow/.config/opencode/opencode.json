@@ -1,13 +1,19 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "plugins": ["../../Documents/Projects/Personal/opencode-profile/src"],
   "permissions": [
-    { "action": "read", "resource": "*", "effect": "allow" },
     {
       "action": "read",
-      "resource": "**/appsettings.Development.json",
-      "effect": "deny"
+      "effect": "allow",
+      "resource": "*"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "**/appsettings.Development.json"
     }
+  ],
+  "plugins": [
+    "../../Documents/Projects/Personal/opencode-profile/src"
   ],
   "update": "auto",
   "worktree": {
