@@ -2,19 +2,22 @@
 
 ## Install Arch
 
-Boot in UEFI mode and run `archinstall` with:
+Boot in UEFI mode and run `archinstall`. Configure these settings in menu order:
 
-- Disk: default layout with LUKS encryption
-- Bootloader: `systemd-boot`
-- Unified kernel images: enabled
-- Profile: `Minimal`
-- Bluetooth: enabled
-- Audio: `PipeWire`
-- Power management: `tuned`
-- Firewall: `ufw`
-- Network: `NetworkManager`
-- User: create a normal user with sudo access
-- Additional packages: `git`
+- **Disk configuration:** default layout with LUKS encryption
+- **Bootloader:** systemd-boot
+  - **Unified kernel images:** enabled
+- **Authentication**
+  - **Root password:** leave unset
+  - **User account:** create a normal user and enable sudo (superuser) access
+- **Profile:** Minimal
+- **Applications**
+  - **Bluetooth:** enabled
+  - **Audio:** PipeWire
+  - **Power management:** tuned
+  - **Firewall:** ufw
+- **Network configuration:** NetworkManager
+- **Additional packages:** `git`
 
 ## Install dotfiles
 
