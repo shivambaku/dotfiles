@@ -13,6 +13,7 @@ KEYTIMEOUT=1
 
 plugins=(
     git
+    copypath
     vi-mode
     zsh-syntax-highlighting
     zsh-you-should-use
@@ -43,7 +44,8 @@ alias ll='ls -lh --git --icons=always'
 alias lla='ll -a'
 alias lzg="lazygit"
 alias lzd="lazydocker"
-alias oc='opencode'
+alias oc='opencode-native'
 alias reload="source ~/.zshrc"
 alias cat="bat"
+alias yp='copypath'
 alias yz="yazi"
