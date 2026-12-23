@@ -45,6 +45,7 @@ alias lla='ll -a'
 alias lzg="lazygit"
 alias lzd="lazydocker"
 alias oc='opencode-native'
+alias sbtop='sudo --preserve-env=XDG_CONFIG_HOME btop'
 alias reload="source ~/.zshrc"
 alias cat="bat"
 alias yp='copypath'
