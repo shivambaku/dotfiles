@@ -46,6 +46,7 @@ libva-utils
 linux
 linux-firmware
 llama-cpp
+lz4
 mesa
 mkinitcpio
 mpv

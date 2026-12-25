@@ -90,10 +90,67 @@ configure_shortcuts() {
 	replace_if_changed "$temporary" "$target"
 }
 
+configure_routing() {
+	# Zen stores this setting alongside user-defined routes in Mozilla LZ4.
+	# Take Firefox's profile lock before reading or replacing the file.
+	python -I - "$1" <<'PY'
+import ctypes as c
+import fcntl
+import json
+import os
+from pathlib import Path
+import sys
+import tempfile
+
+profile = Path(sys.argv[1])
+lock = os.fdopen(os.open(profile / ".parentlock", os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600), "r+b")
+try:
+    fcntl.lockf(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+except BlockingIOError:
+    print("Zen profile in use; skipping external link configuration", file=sys.stderr)
+    sys.exit(0)
+path = profile / "zen-space-routing.jsonlz4"
+magic = b"mozLz40\0"
+lz4 = c.CDLL("liblz4.so.1")
+data = {"routes": []}
+if path.is_symlink():
+    sys.exit("Refusing to replace a Zen routing symlink")
+if path.exists():
+    with path.open("rb") as stream:
+        raw = stream.read(4194305)
+    size = int.from_bytes(raw[8:12], "little")
+    if raw[:8] != magic or not 0 < size <= 4194304 or len(raw) > 4194304:
+        sys.exit("Invalid Zen routing header")
+    buf = c.create_string_buffer(size)
+    if lz4.LZ4_decompress_safe(raw[12:], buf, len(raw) - 12, size) != size:
+        sys.exit("Invalid Zen routing data")
+    data = json.loads(buf.raw)
+    if not isinstance(data, dict) or not isinstance(data.get("routes", []), list):
+        sys.exit("Unsupported Zen routing format")
+    if data.get("defaultRouteExternal") == "most-recent-space":
+        sys.exit(0)
+data["defaultRouteExternal"] = "most-recent-space"
+raw = json.dumps(data, separators=(",", ":"), allow_nan=False).encode()
+buf = c.create_string_buffer(lz4.LZ4_compressBound(len(raw)))
+size = lz4.LZ4_compress_default(raw, buf, len(raw), len(buf))
+if size <= 0:
+    sys.exit("Failed to compress Zen routing data")
+with tempfile.NamedTemporaryFile(dir=profile, delete=False) as out:
+    try:
+        out.write(magic + len(raw).to_bytes(4, "little") + buf.raw[:size])
+        out.flush()
+        os.fsync(out.fileno())
+        os.replace(out.name, path)
+    finally:
+        Path(out.name).unlink(missing_ok=True)
+print("updated")
+PY
+}
+
 manage_shortcuts=1
 if pgrep -x zen >/dev/null 2>&1; then
 	manage_shortcuts=0
-	printf 'Zen is running; skipping keyboard shortcut configuration\n' >&2
+	printf 'Zen is running; skipping keyboard shortcuts and external link routing\n' >&2
 fi
 
 updated=0
@@ -105,7 +162,7 @@ is_relative='1'
 
 configure_profile() {
 	local profile_dir chrome_dir managed_css user_chrome user_js temporary line trimmed pref import_line style_name
-	local shortcuts_file shortcut_status
+	local shortcuts_file shortcut_status routing
 	local preference_index first_line=1 imports_written=0 managed=0 changed=0
 
 	[[ $section == Profile* && -n $profile_path ]] || return 0
@@ -194,6 +251,10 @@ configure_profile() {
 	fi
 
 	if ((manage_shortcuts)); then
+		routing=$(configure_routing "$profile_dir")
+		if [[ $routing == updated ]]; then
+			changed=1
+		fi
 		shortcuts_file="$profile_dir/zen-keyboard-shortcuts.json"
 		if configure_shortcuts "$shortcuts_file"; then
 			changed=1
