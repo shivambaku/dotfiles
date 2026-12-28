@@ -7,8 +7,6 @@ directory = "~/dotfiles"
 [models]
 # llama-server --list-devices shows the available backend names.
 device = "Vulkan0"
-# Pinned comparison runtime (d1 needs a newer build than Arch's 0.6.0).
-server = "~/.local/share/biei/runtimes/llama-b11669/llama-server"
 batch_size = 4096
 embedding_model = "bge-small"
 
@@ -54,7 +52,7 @@ size_bytes = 2076675488
 context_size = 8192
 port = 8767
 gpu_layers = 99
-mtp = false
+mtp = true
 short_prompts = true
 
 [[models.profiles]]

@@ -43,7 +43,7 @@ alias ls='eza'
 alias ll='ls -lh --git --icons=always'
 alias lla='ll -a'
 alias lzg="lazygit"
-alias lzd="lazydocker"
+alias lzd='/usr/bin/pkexec /usr/bin/env TERM="$TERM" /usr/bin/lazydocker'
 alias oc='opencode-native'
 alias sbtop='sudo --preserve-env=XDG_CONFIG_HOME btop'
 alias reload="source ~/.zshrc"

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Discord
+GenericName=Internet Messenger
+Comment=Voice, video and text chat
+Icon=discord
+TryExec=/usr/bin/discord
+# Intel VA-API produced green screen shares. Use software video encoding in Discord.
+Exec=/usr/bin/env LIBVA_DRIVER_NAME=disabled /usr/bin/discord --url -- %u
+Path=/usr/bin
+StartupWMClass=discord
+Categories=Network;InstantMessaging;
+MimeType=x-scheme-handler/discord;

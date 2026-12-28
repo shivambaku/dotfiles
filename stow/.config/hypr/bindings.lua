@@ -77,10 +77,17 @@ hl.bind(main_mod .. " + B", hl.dsp.exec_cmd(bar))
 hl.bind(main_mod .. " + P", hl.dsp.exec_cmd(media))
 hl.bind(main_mod .. " + O", hl.dsp.exec_cmd(audio))
 hl.bind(main_mod .. " + D", hl.dsp.exec_cmd(dictation))
-hl.bind("CTRL + Control_R", hl.dsp.exec_cmd("biei assistant"), {
-	release = true,
+-- XKB 105 is Right Ctrl. Keep both events on the same physical key.
+local push_to_talk = "CTRL + code:105"
+hl.bind(push_to_talk, hl.dsp.exec_cmd("hei --press"), {
 	non_consuming = true,
-	description = "Biei Assistant",
+	description = "Hei (hold Right Ctrl and pause between requests)",
+})
+hl.bind(push_to_talk, hl.dsp.exec_cmd("hei --release"), {
+	release = true,
+	transparent = true,
+	non_consuming = true,
+	description = "Hei (release Right Ctrl to stop listening)",
 })
 hl.bind(main_mod .. " + N", hl.dsp.workspace.toggle_special("notes"))
 hl.bind(main_mod .. " + Q", hl.dsp.window.close())

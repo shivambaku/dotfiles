@@ -15,6 +15,7 @@ scripts=(
   configure-dotfiles
   configure-user-dirs
   configure-desktop
+  configure-docker-network
   configure-services
   configure-boot
   configure-shell

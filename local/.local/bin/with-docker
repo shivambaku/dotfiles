@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+usage() {
+  printf '%s\n' \
+    'Usage: with-docker COMMAND [ARG...]' \
+    'Only run trusted commands. The command and its children get root-equivalent Docker access.'
+}
+
+if (( $# == 0 )); then
+  usage >&2
+  exit 2
+fi
+if [[ $1 == -h || $1 == --help ]]; then
+  usage
+  exit 0
+fi
+if (( EUID == 0 )); then
+  printf 'Run with-docker as your normal user.\n' >&2
+  exit 1
+fi
+
+# Keep the caller's UID and PATH (including fnm) with docker as the primary group.
+exec /usr/bin/sudo -k -u "#$UID" -g docker -- /usr/bin/env -- "PATH=$PATH" "$@"
